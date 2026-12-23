@@ -2,6 +2,8 @@
 
 A small macOS menu bar app for `launchd` jobs.
 
+My coding agents often create macOS routines with `launchd`, and it is hard to keep track of them. This small utility shows them in one place.
+
 <img src="docs/screenshot.png" width="496" alt="The menu bar icon and the job list window">
 
 - Lists the jobs in `~/Library/LaunchAgents`, `/Library/LaunchAgents` and `/Library/LaunchDaemons`
