@@ -24,3 +24,7 @@ The app is built and signed on your Mac. To update, run `git pull && ./build.sh`
 To remove it, turn off "Open at login", quit the app and delete `~/Applications/LaunchdMonitor.app`.
 
 `~/Applications/LaunchdMonitor.app/Contents/MacOS/LaunchdMonitor --list` prints the jobs in the terminal.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
