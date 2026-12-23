@@ -2,6 +2,8 @@
 
 A small macOS menu bar app for `launchd` jobs.
 
+<img src="docs/screenshot.png" width="496" alt="The menu bar icon and the job list window">
+
 - Lists the jobs in `~/Library/LaunchAgents`, `/Library/LaunchAgents` and `/Library/LaunchDaemons`
 - Shows schedule, state, PID and last exit code
 - Run now, load, unload, open log, show the plist (your own jobs only)
