@@ -2,7 +2,7 @@
 
 A small macOS menu bar app for `launchd` jobs.
 
-My coding agents often create macOS routines with `launchd`, and it is hard to keep track of them. This small utility shows them in one place.
+Your coding agents often offer to build small local routines with `launchd`. Soon you have several, and it is hard to keep track of them. This small utility shows them in one place.
 
 <img src="docs/screenshot.png" width="496" alt="The menu bar icon and the job list window">
 
