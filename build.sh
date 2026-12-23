@@ -1,12 +1,13 @@
 #!/bin/bash
 set -e
 cd "$(dirname "$0")"
+xcrun --find swiftc >/dev/null 2>&1 || { echo "Swift compiler not found. Run: xcode-select --install" >&2; exit 1; }
 app="$HOME/Applications/LaunchdMonitor.app"
 mkdir -p "$app/Contents/MacOS"
 # Some Command Line Tools installs keep a stale module.modulemap that breaks every build.
 inc=/Library/Developer/CommandLineTools/usr/include/swift
 flags=()
-if [ -f "$inc/module.modulemap" ] && [ -f "$inc/bridging.modulemap" ]; then
+if [ "$(xcode-select -p)" = /Library/Developer/CommandLineTools ] && [ -f "$inc/module.modulemap" ] && [ -f "$inc/bridging.modulemap" ]; then
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT
   : > "$tmp/empty.modulemap"
@@ -16,7 +17,7 @@ if [ -f "$inc/module.modulemap" ] && [ -f "$inc/bridging.modulemap" ]; then
 YAML
   flags=(-vfsoverlay "$tmp/overlay.yaml" -Xcc -ivfsoverlay -Xcc "$tmp/overlay.yaml")
 fi
-swiftc -O ${flags[@]+"${flags[@]}"} main.swift -o "$app/Contents/MacOS/LaunchdMonitor"
+swiftc -O -target "$(uname -m)-apple-macos13.0" ${flags[@]+"${flags[@]}"} main.swift -o "$app/Contents/MacOS/LaunchdMonitor"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>

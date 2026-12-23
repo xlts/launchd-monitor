@@ -7,13 +7,20 @@ A small macOS menu bar app for `launchd` jobs.
 - Run now, load, unload, open log, show the plist (your own jobs only)
 - Warning icon when one of your loaded jobs has a non-zero exit code
 
-## Build
+## Install
 
-Needs macOS 13 or later and the Xcode Command Line Tools.
+Needs macOS 13 or later.
 
 ```sh
+xcode-select --install   # only if you have no Swift compiler
+git clone https://github.com/xlts/launchd-monitor.git
+cd launchd-monitor
 ./build.sh
 open ~/Applications/LaunchdMonitor.app
 ```
 
-`LaunchdMonitor.app/Contents/MacOS/LaunchdMonitor --list` prints the jobs in the terminal.
+The app is built and signed on your Mac. To update, run `git pull && ./build.sh`, then restart the app.
+
+To remove it, turn off "Open at login", quit the app and delete `~/Applications/LaunchdMonitor.app`.
+
+`~/Applications/LaunchdMonitor.app/Contents/MacOS/LaunchdMonitor --list` prints the jobs in the terminal.
